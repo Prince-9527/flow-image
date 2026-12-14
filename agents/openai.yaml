@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flow 生图与审图"
+  short_description: "使用 Google Flow 的 Nano Banana 3 生成图片，逐张审图并基于上一版修正"
+  default_prompt: "用 $flow-image 为这项任务生成所需图片，每张最多检查三次，发现问题就基于上一版修改。"
