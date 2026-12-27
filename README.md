@@ -1,32 +1,27 @@
-# flow-image
+# flow-image · V202612271
 
-让 Codex 在 [Google Flow](https://flow.google.com/) 中优先使用 **Nano Banana 3** 生图，逐张检查结果，并在上一版图片上修正问题。适用于单张图片、批量配图和演示文稿等需要多张图片的任务。
+在 [Google Flow](https://flow.google.com/) 生成和编辑图片、视频，逐版审核后采用。适用于单张配图、批量素材、演示文稿配图和多镜头视频。
 
-## 安装
+## 安装与启动
 
-将本仓库下载并解压为 `flow-image` 目录，放入 Codex 的用户技能目录。默认路径为 `~/.codex/skills/flow-image`。如果已设置 `CODEX_HOME`，则使用 `$CODEX_HOME/skills/flow-image`。确认 `SKILL.md` 直接位于 `flow-image` 下，并保留 `agents/openai.yaml`。
+将仓库根目录放到 Codex 的用户技能目录，命名为 flow-image。默认路径为 ~/.codex/skills/flow-image，设置了 CODEX_HOME 时使用其 skills 目录。保留 SKILL.md 和 agents/openai.yaml，然后在 Codex 会话中输入 $flow-image。
 
-打开新的 Codex 会话，输入 `$flow-image` 选择技能。
+首次使用可输入以下内容，在 Codex 内置浏览器中自行登录 Google 账号并完成授权。
 
-## 首次使用
-
-```text
-$flow-image 初始化 Google Flow 登录和授权，暂不生成图片。
-```
-
-在 Codex 内置浏览器中自行登录 Google 账号并完成授权，随后回到会话告诉 Codex 已完成。不要在对话中发送密码或验证码。
+    $flow-image 初始化 Google Flow 登录和授权，暂不生成素材。
 
 ## 示例
 
-```text
-$flow-image 给产品册生成一张 16:9 封面和两张内页配图。
-三张图保持相同的深蓝色背景和产品视角，封面只写“新品图册”，内页不要文字。
-```
+    $flow-image 生成一张 16:9 的新品封面，再用通过审核的封面作参考，生成一段 8 秒的静音展示视频。画面缓慢环绕产品，产品外观和标志保持一致。
 
-每张图独立计算检查次数。初稿算第一次，合格就停止。若有偏差，Codex 会根据实际问题写修改提示词，以刚检查的图片为底图，最多再修改两次。第三次检查后仍未达标时，选出最符合要求的已有版本，并说明剩余问题。
+    $flow-image 修改这段产品视频。只修复 00:03–00:05 的文字闪烁，保留产品外形、镜头运动、音轨和总时长。
+
+## 模型与审核
+
+每次执行时根据 [Flow 官方模型与功能表](https://support.google.com/flow/answer/16352836?hl=en) 和实时菜单选择当前可用、兼容本次任务的最新模型。发布时核对到图片模型为 Nano Banana 3，视频模型为 Omni Flash 1.2。
+
+Codex 逐张查看图片、从头到尾播放视频并按验收条件检查。每次不通过就基于刚审核的版本交给 Flow 修改，再复查全部要求。只采用和交付通过审核的版本。受模型、账号权限、额度或审核能力限制时保留进度，报告待解决项。
 
 ## 使用条件
 
-需要支持可见内置浏览器和图片查看的 Codex 环境，以及可使用对应模型的 Google Flow 账号。提示词和选定的参考图会发送到 Google Flow，请仅使用可以提供给该服务的素材。模型可用性和额度以账号界面及 [Google Flow 官方说明](https://support.google.com/flow/answer/16729550?hl=en) 为准。
-
-本仓库提供 Codex 技能指令和界面配置，不包含账号凭据。已完成技能格式校验和离线流程演练，尚未完成真实账号的端到端生图测试。
+需要可见的 Codex 内置浏览器、可使用对应 Flow 模型的 Google 账号，以及实际查看图片和播放视频的能力。提示词和选定的参考素材会发给 Google Flow，请使用可提供给该服务的内容。
